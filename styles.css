@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0b0216;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Canvas y overlay con transición suave de entrada */
+#galaxy-canvas,
+.galaxy-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+
+#galaxy-canvas {
+  z-index: 1;
+}
+
+.galaxy-overlay {
+  z-index: 2;
+  background: radial-gradient(circle at center, rgba(140, 50, 255, 0.18) 0%, rgba(11, 2, 22, 0.75) 85%);
+}
+
+.galaxy-hidden {
+  opacity: 0;
+}
+
+.galaxy-visible {
+  opacity: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Texto de inicio SIN recuadro ni cuadro de fondo */
+.title {
+  font-size: 2.8rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 30px rgba(180, 70, 255, 0.8);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+  opacity: 1;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.title.fade-out {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+/* Contenedor de estrellas */
+#stars-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Estrellas en forma de cruz alargada */
+.star-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+/* Animación cuando aparece cada estrella */
+.star-item.pop-in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.star-sparkle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseSparkle 2s ease-in-out infinite alternate;
+}
+
+.star-sparkle::before,
+.star-sparkle::after {
+  content: '';
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ffffff, 0 0 26px #d896ff, 0 0 40px #ff00ff;
+}
+
+/* Brazo vertical */
+.star-sparkle::before {
+  width: 4px;
+  height: 46px;
+}
+
+/* Brazo horizontal */
+.star-sparkle::after {
+  width: 46px;
+  height: 4px;
+}
+
+/* Mensaje oculto que solo aparece al interactuar */
+.star-text {
+  margin-top: 12px;
+  background: rgba(20, 5, 38, 0.92);
+  border: 1px solid rgba(230, 180, 255, 0.6);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(180, 100, 255, 0.8);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+/* Mostrar texto al pasar el cursor o tocar */
+.star-item:hover .star-text,
+.star-item:active .star-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.star-item:hover .star-sparkle {
+  transform: scale(1.35);
+}
+
+@keyframes pulseSparkle {
+  0% { transform: scale(0.9); opacity: 0.85; }
+  100% { transform: scale(1.25); opacity: 1; }
+}
